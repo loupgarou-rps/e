@@ -132,6 +132,29 @@
             <strong>Pas de mauvaise surprise</strong>
             <p>Arrêter une partie, supprimer un salon ou une map demande un <kbd>Maj</kbd> + clic. Les réglages d'un salon sont bloqués tant que sa partie est en cours. Les salons, eux, ne sont pas conservés après un redémarrage du serveur.</p>
           </div>
+          <h3 id="bots">Tester seul, avec des bots</h3>
+          <p>Un seul Minecraft ouvert suffit pour vivre une partie entière&nbsp;: les autres villageois sont des bots, présents sur le serveur comme de vrais joueurs mais sans client à faire tourner. Rejoignez un salon, puis tapez <code>/lg bot</code> (ou passez par <strong>Salons → votre salon → Bots</strong>).</p>
+          <ol>
+            <li><strong>Remplissez le salon</strong>, puis cliquez sur un joueur pour choisir son rôle, le vôtre compris. Sans choix, il est tiré au sort.</li>
+            <li><strong>Lancez la partie.</strong> Les bots utilisent leurs pouvoirs, votent et tirent leur dernière balle tout seuls, en cliquant sur les portes comme vous le feriez.</li>
+            <li><strong>Appuyez sur <kbd>F</kbd></strong> (échanger les mains) à tout moment pour rouvrir le menu et cliquez sur un bot pour <strong>l'incarner</strong>&nbsp;: vous voyez par ses yeux, avec sa carte, ses objets et ses messages. Votre corps vous attend là où vous l'avez laissé.</li>
+          </ol>
+          <div class="tableau-wrap">
+            <table>
+              <thead><tr><th>Réglage</th><th>Ce que ça change</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Jouer tout le monde</strong></td><td>À chaque tour de nuit, vous passez tout seul dans la peau de celui qui se réveille, puis vous revenez dans la vôtre à l'aube. Pareil pour le dernier tir du Chasseur, la succession et le départage.</td></tr>
+                <tr><td><strong>Les bots jouent seuls</strong></td><td>Coupé, ils ne font rien sans vous&nbsp;: un message cliquable vous dit quand c'est à l'un d'eux. Un clic droit sur un bot règle le sien.</td></tr>
+                <tr><td><strong>Voir tous les rôles</strong></td><td>Montre qui est qui, pour choisir qui incarner. Coupé au départ, pour garder la surprise.</td></tr>
+                <tr><td><strong>Faire voter les bots…</strong></td><td>Ils votent tous pour la personne de votre choix, au vote en cours ou au prochain.</td></tr>
+                <tr><td><strong>Passer</strong></td><td>Les bots agissent ou votent tout de suite, puis le tour, le débat ou le vote se termine. Les cinématiques, elles, vont jusqu'au bout.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="encadre astuce">
+            <strong>Bon à savoir</strong>
+            <p>Les bots vous suivent dans le salon suivant une fois la partie finie, et partent une minute après votre déconnexion. Ils occupent une place chacun dans <code>max-players</code>, et la map doit avoir une maison pour chaque joueur. Ils demandent un serveur 1.19.2 et ne parlent pas dans le chat vocal.</p>
+          </div>
         </section>
 
         <section id="commandes">
@@ -147,6 +170,7 @@
                 <tr><td><code>/lg vote &lt;pseudo|moi&gt;</code></td><td>Joueur</td><td>Voter pendant l'élection ou le vote du village (le clic droit fait pareil).</td></tr>
                 <tr><td><code>/lg pari</code></td><td>Joueur</td><td>Une fois mort&nbsp;: miser sur la prochaine victime.</td></tr>
                 <tr><td><code>/lg admin</code></td><td>Admin</td><td>Ouvrir le <a href="#panel">panel admin</a>.</td></tr>
+                <tr><td><code>/lg bot</code></td><td>Admin</td><td>Menu des <a href="#bots">bots de test</a>. Aussi au clavier&nbsp;: <code>ajouter [nombre]</code>, <code>retirer &lt;nom|tous&gt;</code>, <code>incarner &lt;nom&gt;</code>, <code>retour</code>, <code>suivre &lt;oui|non&gt;</code>, <code>auto &lt;oui|non&gt; [nom]</code>, <code>role &lt;nom|moi&gt; &lt;ROLE|hasard&gt;</code>, <code>vote &lt;pseudo&gt;</code>, <code>passer</code>.</td></tr>
                 <tr><td><code>/lg create game &lt;nom&gt; &lt;min&gt; &lt;max&gt; &lt;map&gt;</code></td><td>Admin</td><td>Créer un salon.</td></tr>
                 <tr><td><code>/lg start &lt;salon&gt;</code></td><td>Admin</td><td>Lancer la partie (si le minimum est atteint).</td></tr>
                 <tr><td><code>/lg stop &lt;salon&gt;</code></td><td>Admin</td><td>Arrêter une partie en cours.</td></tr>
@@ -499,6 +523,7 @@
           <details class="faq"><summary>Je ne vois ni les objets 3D, ni les icônes, ni les paupières.</summary><div><p>Le plugin ne les montre qu'aux joueurs qui ont chargé <strong>son</strong> resource pack. Vérifiez que vous l'avez accepté, que <code>resource-pack=</code> et <code>resource-pack-sha1=</code> sont vides dans <code>server.properties</code>, et que l'adresse et le port de <code>serveur-http</code> sont joignables par les joueurs. La console affiche «&nbsp;Resource pack prêt&nbsp;» au démarrage quand tout est bon.</p></div></details>
           <details class="faq"><summary>La caméra d'une cinématique est mal placée.</summary><div><p>Elle se place toute seule en évitant les murs, mais un village très dense peut la gêner. Choisissez votre vue d'ensemble avec <code>/lg map setcamera &lt;map&gt;</code> et le côté du bûcher avec <code>/lg map setkillpov &lt;map&gt;</code>, ou depuis la page de la map dans le panel admin.</p></div></details>
           <details class="faq"><summary>Pourquoi ne voit-on pas qui a voté ?</summary><div><p>C'est voulu&nbsp;: aucune information ne sort avant la fin du vote, pour que personne ne suive la foule. Le dépouillement dit ensuite qui a voté pour qui.</p></div></details>
+          <details class="faq"><summary>Je suis seul : comment essayer une partie ?</summary><div><p>Avec des <a href="#bots">bots</a>&nbsp;: <code>/lg bot</code> dans un salon. Inutile d'ouvrir plusieurs Minecraft.</p></div></details>
           <details class="faq"><summary>Peut-on couper le grand final ?</summary><div><p>Oui&nbsp;: <code>fin.grand-final: false</code> dans <code>config.yml</code>. Le retour au lobby se fait alors cinq secondes après la victoire. C'est aussi le cas si la map n'a pas de feu de camp, ou après un <code>/lg stop</code>.</p></div></details>
           <details class="faq"><summary>« Le monde … n'est pas chargé » au lancement.</summary><div><p>Le monde de la map doit être chargé avant <code>/lg start</code>. Avec Multiverse&nbsp;: <code>/mv load &lt;monde&gt;</code>.</p></div></details>
           <details class="faq"><summary>Je ne peux pas créer le salon : pas assez de maisons.</summary><div><p>La map doit compter au moins autant de maisons que le maximum de joueurs du salon. Ajoutez-en avec <code>/lg map addhouse &lt;map&gt;</code>, ou baissez le maximum.</p></div></details>
