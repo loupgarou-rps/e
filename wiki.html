@@ -53,6 +53,7 @@
         <ol>
           <li><a href="#premiere-partie">Première partie</a></li>
           <li><a href="#maps">Maps &amp; maisons</a></li>
+          <li><a href="#panel">Panel admin</a></li>
           <li><a href="#commandes">Commandes</a></li>
           <li><a href="#permissions">Permissions</a></li>
           <li><a href="#deroulement">Déroulement</a></li>
@@ -74,6 +75,7 @@
           <h2><span class="rom">I.</span> Première partie</h2>
           <p>Vous avez installé le plugin (voir <a href="telecharger.html#installation">Télécharger</a>)&nbsp;? Voici le chemin le plus court jusqu'à la première nuit.</p>
           <ol class="etapes">
+            <li><div><h3>Ouvrir le panel admin</h3><p>Tapez <code>/lg admin</code>, ou prenez l'horloge de votre barre d'objets. Tout ce qui suit peut se faire <a href="#panel">en cliquant dans ce menu</a>, sans retenir une seule commande.</p></div></li>
             <li><div><h3>Placer le lobby</h3><p>Allez là où les joueurs doivent attendre et tapez <code>/lg setlobbyspawn</code>.</p></div></li>
             <li><div><h3>Déclarer la map</h3><p><code>/lg map create thiercelieux world_village</code> — le nom de la map, puis le monde où elle se trouve.</p></div></li>
             <li><div><h3>Enregistrer maisons et feu de camp</h3><p>Une maison par joueur maximum, un feu de camp, un point de vue du bûcher. Détails au <a href="#maps">chapitre suivant</a>.</p></div></li>
@@ -84,7 +86,9 @@
 
         <section id="maps">
           <h2><span class="rom">II.</span> Maps &amp; maisons</h2>
-          <p>Une <strong>map</strong> décrit un village jouable&nbsp;: son monde, ses maisons, son feu de camp et l'endroit d'où tout le monde regarde les exécutions. Toutes ces commandes se tapent <em>en jeu</em>, à l'endroit concerné.</p>
+          <p>Une <strong>map</strong> décrit un village jouable&nbsp;: son monde, ses maisons, son feu de camp et l'endroit d'où tout le monde regarde les exécutions.</p>
+          <p>Le plus rapide&nbsp;: <code>/lg admin</code>, puis <strong>Maps</strong>. La <strong>baguette d'aménagement</strong> (bouton Maisons) enregistre une maison en trois clics droits&nbsp;: sa porte, l'intérieur, son paillasson, puis on passe à la suivante. La fiche de la map indique ce qui manque encore.</p>
+          <p>Les mêmes réglages existent en commandes, à taper <em>en jeu</em>, à l'endroit concerné&nbsp;:</p>
           <div class="tableau-wrap">
             <table>
               <thead><tr><th>Commande</th><th>Où se placer</th><th>Effet</th></tr></thead>
@@ -93,7 +97,8 @@
                 <tr><td><code>/lg map addhouse &lt;map&gt;</code></td><td>Dans la maison, <strong>face à la porte</strong></td><td>Ajoute une maison (lit, porte, position de réveil).</td></tr>
                 <tr><td><code>/lg map sethousemailbox &lt;map&gt; &lt;n°&gt;</code></td><td>En visant le paillasson</td><td>Associe un paillasson à la maison n°X (cible alternative à la porte).</td></tr>
                 <tr><td><code>/lg map setcampfire &lt;map&gt;</code></td><td>Sur le feu de camp</td><td>Lieu de rassemblement du jour, des annonces et du bûcher.</td></tr>
-                <tr><td><code>/lg map setkillpov &lt;map&gt;</code></td><td>Là d'où regarder</td><td>Point de vue imposé à tous pendant une exécution.</td></tr>
+                <tr><td><code>/lg map setkillpov &lt;map&gt;</code></td><td>Là d'où regarder</td><td>Le côté d'où la caméra regarde le feu de camp pendant une exécution.</td></tr>
+                <tr><td><code>/lg map setcamera &lt;map&gt;</code></td><td>Là d'où filmer le village</td><td>Facultatif&nbsp;: vue d'ensemble pour l'aube et la nuit qui tombe. Sans elle, la caméra se place toute seule.</td></tr>
                 <tr><td><code>/lg map list</code> · <code>info &lt;map&gt;</code> · <code>delete &lt;map&gt;</code></td><td>—</td><td>Lister, inspecter, supprimer.</td></tr>
               </tbody>
             </table>
@@ -102,10 +107,35 @@
             <strong>Bon à savoir</strong>
             <p>Un salon refuse d'être créé si la map a moins de maisons que son maximum de joueurs. Une map ne peut servir qu'à un seul salon à la fois. Si le monde n'est pas chargé au lancement, chargez-le (par ex. <code>/mv load &lt;monde&gt;</code>) et réessayez.</p>
           </div>
+          <div class="encadre">
+            <strong>Un monde sans danger</strong>
+            <p>Dès qu'une map est créée ou qu'une partie y démarre, son monde passe en difficulté <strong>paisible</strong> et les <strong>dégâts de feu</strong> y sont coupés&nbsp;: aucun monstre, et personne ne se brûle au feu de camp.</p>
+          </div>
+        </section>
+
+        <section id="panel">
+          <h2><span class="rom">III.</span> Panel admin</h2>
+          <p>Ouvert avec <code>/lg admin</code> ou l'horloge de la barre d'objets, réservé à la permission <code>loupgarou.admin</code>.</p>
+          <div class="tableau-wrap">
+            <table>
+              <thead><tr><th>Page</th><th>Ce qu'on y règle</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Salons</strong></td><td>Créer, lancer, arrêter, supprimer. Pour chacun&nbsp;: sa map, son minimum et son maximum de joueurs, et ses rôles.</td></tr>
+                <tr><td><strong>Rôles</strong> <em>(dans un salon)</em></td><td>Un clic ajoute ou retire un rôle. Le bilan prévient s'il n'y a aucun loup, trop de loups ou plus de rôles que de joueurs. Un bouton reprend la composition conseillée, à retoucher ensuite.</td></tr>
+                <tr><td><strong>Maps</strong></td><td>Créer une map dans le monde où vous êtes, placer le feu de camp, les caméras et les maisons (avec la baguette), s'y téléporter, voir ce qui manque.</td></tr>
+                <tr><td><strong>Temps de jeu</strong></td><td>Chaque durée&nbsp;: clic gauche +5&nbsp;s, clic droit −5&nbsp;s, avec <kbd>Maj</kbd> 30&nbsp;s, touche «&nbsp;jeter&nbsp;» pour écrire la valeur dans le chat.</td></tr>
+                <tr><td><strong>Options</strong></td><td>Volume des sons, rythme du dépouillement, cinématiques, grand final, règles du chat vocal, spawn du lobby, renvoi du resource pack.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="encadre astuce">
+            <strong>Pas de mauvaise surprise</strong>
+            <p>Arrêter une partie, supprimer un salon ou une map demande un <kbd>Maj</kbd> + clic. Les réglages d'un salon sont bloqués tant que sa partie est en cours. Les salons, eux, ne sont pas conservés après un redémarrage du serveur.</p>
+          </div>
         </section>
 
         <section id="commandes">
-          <h2><span class="rom">III.</span> Commandes</h2>
+          <h2><span class="rom">IV.</span> Commandes</h2>
           <p>Tout passe par <code>/lg</code>. La colonne « Qui » indique la permission requise.</p>
           <div class="tableau-wrap">
             <table>
@@ -116,6 +146,7 @@
                 <tr><td><code>/lg list</code></td><td>Joueur</td><td>Liste des salons, joueurs, état et map.</td></tr>
                 <tr><td><code>/lg vote &lt;pseudo|moi&gt;</code></td><td>Joueur</td><td>Voter pendant l'élection ou le vote du village (le clic droit fait pareil).</td></tr>
                 <tr><td><code>/lg pari</code></td><td>Joueur</td><td>Une fois mort&nbsp;: miser sur la prochaine victime.</td></tr>
+                <tr><td><code>/lg admin</code></td><td>Admin</td><td>Ouvrir le <a href="#panel">panel admin</a>.</td></tr>
                 <tr><td><code>/lg create game &lt;nom&gt; &lt;min&gt; &lt;max&gt; &lt;map&gt;</code></td><td>Admin</td><td>Créer un salon.</td></tr>
                 <tr><td><code>/lg start &lt;salon&gt;</code></td><td>Admin</td><td>Lancer la partie (si le minimum est atteint).</td></tr>
                 <tr><td><code>/lg stop &lt;salon&gt;</code></td><td>Admin</td><td>Arrêter une partie en cours.</td></tr>
@@ -132,12 +163,12 @@
           <div class="outils">
             <div><img src="assets/objets/ic_salons.png" alt="" loading="lazy"><p><strong>Salons</strong><br>Ouvre la liste des salons. Lanterne verte&nbsp;: on peut entrer. Rouge&nbsp;: complet ou en pleine partie. La liste des joueurs se met à jour en direct.</p></div>
             <div><img src="assets/objets/ic_lancer.png" alt="" loading="lazy"><p><strong>Lancer la partie</strong> <span class="pastille">Admin</span><br>Distribue les cartes du salon où vous êtes.</p></div>
-            <div><img src="assets/objets/ic_temps.png" alt="" loading="lazy"><p><strong>Temps de jeu</strong> <span class="pastille">Admin</span><br>Règle chaque durée&nbsp;: clic gauche +5&nbsp;s, clic droit −5&nbsp;s, avec <kbd>Maj</kbd> 30&nbsp;s, touche «&nbsp;jeter&nbsp;» pour écrire la valeur dans le chat.</p></div>
+            <div><img src="assets/objets/ic_temps.png" alt="" loading="lazy"><p><strong>Panel admin</strong> <span class="pastille">Admin</span><br>Salons, rôles, maps, temps de jeu et options&nbsp;: tout se règle ici (voir <a href="#panel">Panel admin</a>).</p></div>
           </div>
         </section>
 
         <section id="permissions">
-          <h2><span class="rom">IV.</span> Permissions</h2>
+          <h2><span class="rom">V.</span> Permissions</h2>
           <div class="tableau-wrap">
             <table>
               <thead><tr><th>Permission</th><th>Par défaut</th><th>Donne accès à</th></tr></thead>
@@ -150,16 +181,20 @@
         </section>
 
         <section id="deroulement">
-          <h2><span class="rom">V.</span> Déroulement d'une partie</h2>
+          <h2><span class="rom">VI.</span> Déroulement d'une partie</h2>
           <h3>La mise en place</h3>
           <p>Au lancement, chaque joueur reçoit une maison au hasard, passe en mode Aventure (impossible de casser la map) et récupère toute sa vie. Puis vient la <strong>distribution</strong>&nbsp;: une carte arrive devant chacun, face cachée, et se retourne pour lui seul.</p>
+          <div class="encadre" id="cinematiques">
+            <strong>Les cinématiques</strong>
+            <p>Arrivée au village, distribution des cartes, nuit qui tombe, aube, morts du matin, joueur réduit au silence, corbeau, nouveau Capitaine, bûcher, grand final&nbsp;: tout le monde devient spectateur derrière la même caméra. Impossible de bouger, de gêner ou de rater la scène&nbsp;; chacun est rendu à sa place juste après. Seule la vedette du moment reste visible. Le Chasseur garde la main pour tirer, et le Capitaine pour choisir son successeur. Pour s'en passer&nbsp;: <code>cinematiques.actives: false</code>, ou le panel admin.</p>
+          </div>
           <p>Il reçoit alors trois objets&nbsp;: sa <strong>carte de rôle</strong> en main secondaire, un <strong>livre</strong> qui explique son pouvoir et son <strong>carnet d'enquête</strong>.</p>
           <div class="encadre astuce" id="carnet">
             <strong>Le carnet d'enquête</strong>
             <div class="outils"><div><img src="assets/objets/ic_carnet.png" alt="" loading="lazy"><p>Clic droit pour l'ouvrir, à tout moment, même la nuit en attendant son tour. Cliquez sur une tête pour noter votre avis&nbsp;: <em>innocent</em>, <em>j'ai un doute</em>, <em>suspect</em> ou <em>c'est un loup&nbsp;!</em> Personne d'autre ne peut le lire, mais vos bonnes intuitions comptent pour le titre de meilleur détective à la fin.</p></div></div>
           </div>
           <h3>La nuit</h3>
-          <p>Le monde s'assombrit, un hurlement retentit et tout le monde est aveuglé. Les rôles sont appelés <strong>un par un</strong>&nbsp;: les paupières de tous se ferment, et seul le rôle appelé rouvre les yeux (une barre de boss affiche le temps restant). Pour agir, on se rend physiquement à la <strong>porte</strong> (ou au paillasson) de la maison visée et on fait un clic droit. Les pseudos sont masqués&nbsp;: seuls les loups se voient entre eux (en rouge, y compris dans la liste <kbd>Tab</kbd>), et les amoureux (en rose). Avec <a href="#chats">Simple Voice Chat</a>, tout le monde est muet sauf les rôles réveillés ensemble.</p>
+          <p>Le monde s'assombrit, un hurlement retentit et tout le monde est aveuglé. Les rôles sont appelés <strong>un par un</strong>&nbsp;: les paupières de tous se ferment <strong>et le restent toute la nuit</strong>. Elles ne s'ouvrent que pour celui dont c'est le tour, puis se referment (une barre de boss affiche le temps restant). Le chat dit quel rôle se lève, sans dire qui c'est. Pour agir, on se rend physiquement à la <strong>porte</strong> (ou au paillasson) de la maison visée et on fait un clic droit. Les pseudos sont masqués&nbsp;: seuls les loups se voient entre eux (en rouge, y compris dans la liste <kbd>Tab</kbd>), et les amoureux (en rose). Avec <a href="#chats">Simple Voice Chat</a>, tout le monde est muet sauf les rôles réveillés ensemble.</p>
           <div class="tableau-wrap">
             <table>
               <thead><tr><th>Ordre</th><th>Première nuit</th><th>Nuits suivantes</th><th>Durée maximum</th></tr></thead>
@@ -179,15 +214,16 @@
             </table>
           </div>
           <p>Ces durées sont des <strong>maximums</strong>&nbsp;: un tour s'arrête peu après l'action, avec un petit délai au hasard pour ne rien trahir. Rien à faire cette nuit&nbsp;? L'objet <strong>Terminer mon tour</strong> passe la main. Les loups votent tous ensemble et Cupidon doit choisir&nbsp;: eux n'ont pas ce bouton.</p>
-          <p>Pendant la chasse de la meute, une <strong>lune de sang</strong> se lève. Des <strong>griffures</strong> apparaissent ensuite sur la porte de la victime&nbsp;: elles s'effacent si elle est sauvée ou infectée.</p>
+          <p>Pendant la chasse de la meute, une <strong>lune de sang</strong> se lève. Quand vient le tour de la Sorcière, elle seule (avec les morts) voit des <strong>griffures</strong> sur la porte de la victime&nbsp;; elles disparaissent à la fin de son tour.</p>
           <h3>L'aube</h3>
-          <p>Le coq chante, le soleil se lève et les portes se rouvrent après quelques secondes. Tout le monde se retrouve au <strong>feu de camp</strong>&nbsp;: on y annonce les morts de la nuit — ou la bonne nouvelle que personne n'est mort. La carte de chaque défunt est accrochée au-dessus de sa porte et du feu de camp. Et si le Corbeau a frappé, son oiseau est perché chez la personne visée.</p>
+          <p>Le coq chante, la caméra survole le village et le soleil se lève. Chaque mort de la nuit est ensuite filmée devant sa porte&nbsp;: l'éclair d'abord, le rôle après — à moins que personne ne soit mort. La carte de chaque défunt reste accrochée au-dessus de sa porte et du feu de camp.</p>
+          <p>Si le Juge a réduit quelqu'un au silence, cette personne apparaît <strong>au-dessus du feu de camp</strong>, avec ce seul commentaire&nbsp;: «&nbsp;Quelqu'un semble ne pas avoir joué aujourd'hui.&nbsp;» Elle y reste jusqu'au vote. Et si le Corbeau a frappé, son oiseau est perché chez la personne visée.</p>
           <h3>Le jour</h3>
           <ol>
             <li><strong>Élection du Capitaine</strong> (premier jour, 45&nbsp;s)&nbsp;: son vote compte double et il tranche les égalités.</li>
             <li><strong>Débat</strong> (2&nbsp;min)&nbsp;: on accuse, on se défend, on ment.</li>
-            <li><strong>Vote du village</strong> (45&nbsp;s)&nbsp;: <strong>clic droit à main nue sur un joueur</strong> pour voter contre lui. Une <strong>épée</strong> apparaît au-dessus de l'accusé et grandit avec les voix (une couronne pour l'élection). On peut changer d'avis en cliquant quelqu'un d'autre. Pour voter contre soi-même&nbsp;: accroupi + clic droit sur un bloc, ou <code>/lg vote moi</code>.</li>
-            <li><strong>Le dépouillement</strong>&nbsp;: les bulletins sont lus un par un, en gardant l'écart le plus serré pour la fin. La voix du Capitaine (qui compte double) et les plumes du Corbeau tombent en dernier.</li>
+            <li><strong>Vote du village</strong> (45&nbsp;s)&nbsp;: <strong>clic droit à main nue sur un joueur</strong> pour voter contre lui. Le vote est <strong>secret</strong>&nbsp;: aucun message, aucun marqueur, personne ne sait même qui a déjà voté. On peut changer d'avis en cliquant quelqu'un d'autre. Pour voter contre soi-même&nbsp;: accroupi + clic droit sur un bloc, ou <code>/lg vote moi</code>.</li>
+            <li><strong>Le dépouillement</strong>&nbsp;: les bulletins sont lus un par un, avec le nom du votant et celui de sa cible. Une <strong>épée</strong> grandit au-dessus des accusés (une couronne pour l'élection), et l'écart le plus serré est gardé pour la fin. Chaque bulletin prend 1,5&nbsp;s&nbsp;: plus le village est grand, plus le suspense dure. La voix du Capitaine (qui compte double) et les plumes du Corbeau tombent en dernier.</li>
             <li><strong>Le bûcher</strong>&nbsp;: le condamné est attaché au poteau, face au village. Le feu prend, les battements de cœur s'accélèrent, l'éclair frappe… puis le rôle est révélé.</li>
           </ol>
           <div class="encadre">
@@ -208,7 +244,7 @@
         </section>
 
         <section id="roles">
-          <h2><span class="rom">VI.</span> Les rôles</h2>
+          <h2><span class="rom">VII.</span> Les rôles</h2>
           <p>Loup-Garou et Villageois peuvent être présents en plusieurs exemplaires&nbsp;; tous les autres rôles sont uniques dans une partie.</p>
           <div class="fiches">
             <article class="fiche loups" id="role-loup-garou">
@@ -239,7 +275,7 @@
             <article class="fiche" id="role-sorciere">
               <img src="assets/cartes/role_sorciere.png" alt="Carte Sorcière" loading="lazy">
               <div><h3>Sorcière</h3><div class="fiche__tags"><span class="pastille village">Village</span><span class="pastille">Chaque nuit · 45 s</span></div>
-              <p>Deux fioles, chacune utilisable <strong>une seule fois</strong> dans la partie. Fiole de Vie&nbsp;: sauve la victime des loups (clic sur <em>sa</em> porte). Fiole de Mort&nbsp;: tue qui elle veut. Il faut tenir la fiole en main avant de cliquer. La personne sauvée est prévenue en secret et reçoit une potion à boire dans les 10&nbsp;secondes, juste pour l'ambiance.</p></div>
+              <p>Deux fioles, chacune utilisable <strong>une seule fois</strong> dans la partie. Fiole de Vie&nbsp;: sauve la victime des loups (clic sur <em>sa</em> porte). Fiole de Mort&nbsp;: tue qui elle veut. Il faut tenir la fiole en main avant de cliquer. À son tour, des griffures lui montrent quelle porte la meute a choisie. La personne sauvée est prévenue en secret et reçoit une potion à boire dans les 10&nbsp;secondes, juste pour l'ambiance.</p></div>
             </article>
             <article class="fiche" id="role-salvateur">
               <img src="assets/cartes/role_salvateur.png" alt="Carte Salvateur" loading="lazy">
@@ -254,7 +290,7 @@
             <article class="fiche" id="role-juge">
               <img src="assets/cartes/role_juge.png" alt="Carte Juge" loading="lazy">
               <div><h3>Juge</h3><div class="fiche__tags"><span class="pastille village">Village</span><span class="pastille">Nuits 2, 4, 6… · 25 s</span></div>
-              <p>Une nuit sur deux à partir de la deuxième, il agit <strong>en premier</strong>&nbsp;: la personne dont il clique la porte ne pourra pas jouer son rôle cette nuit-là (même un loup pendant le vote de la meute). Le lendemain, le village apprend qu'elle n'a pas pu agir — sans savoir qui l'a réduite au silence.</p></div>
+              <p>Une nuit sur deux à partir de la deuxième, il agit <strong>en premier</strong>&nbsp;: la personne dont il clique la porte ne pourra pas jouer son rôle cette nuit-là (même un loup pendant le vote de la meute). Le lendemain, elle apparaît au-dessus du feu de camp&nbsp;: tout le village sait qu'elle n'a pas joué — sans savoir qui l'a réduite au silence.</p></div>
             </article>
             <article class="fiche" id="role-voleur">
               <img src="assets/cartes/role_voleur.png" alt="Carte Voleur" loading="lazy">
@@ -290,7 +326,7 @@
         </section>
 
         <section id="victoire">
-          <h2><span class="rom">VII.</span> Conditions de victoire</h2>
+          <h2><span class="rom">VIII.</span> Conditions de victoire</h2>
           <div class="tableau-wrap">
             <table>
               <thead><tr><th>Camp</th><th>Gagne quand…</th></tr></thead>
@@ -306,7 +342,7 @@
         </section>
 
         <section id="chats">
-          <h2><span class="rom">VIII.</span> Chats privés &amp; vocal</h2>
+          <h2><span class="rom">IX.</span> Chats privés &amp; vocal</h2>
           <h3>Le chat écrit</h3>
           <ul>
             <li><strong>Les morts</strong> ne parlent qu'entre eux, pendant toute la partie.</li>
@@ -326,8 +362,8 @@
         </section>
 
         <section id="composition">
-          <h2><span class="rom">IX.</span> Composition des rôles</h2>
-          <p>Sans réglage, le plugin distribue les rôles selon la table <code>distribution</code> de <code>config.yml</code> (le reste est complété en Villageois). Pour un salon précis, fixez la composition à la main&nbsp;:</p>
+          <h2><span class="rom">X.</span> Composition des rôles</h2>
+          <p>Sans réglage, le plugin distribue les rôles selon la table <code>distribution</code> de <code>config.yml</code> (le reste est complété en Villageois). Pour un salon précis, composez-la dans le <a href="#panel">panel admin</a> (Salons, puis Rôles), ou en commandes&nbsp;:</p>
           <pre data-copier><code>/lg roles set village LOUP_GAROU 3
 /lg roles set village SORCIERE 1
 /lg roles list village
@@ -336,8 +372,8 @@
         </section>
 
         <section id="configuration">
-          <h2><span class="rom">X.</span> Configuration</h2>
-          <p>Le fichier <code>plugins/LoupGarouRPS/config.yml</code>, section par section. Les durées sont aussi réglables en jeu via l'objet <strong>Temps de jeu</strong>&nbsp;; elles s'appliquent dès la partie suivante.</p>
+          <h2><span class="rom">XI.</span> Configuration</h2>
+          <p>Le fichier <code>plugins/LoupGarouRPS/config.yml</code>, section par section. Les durées et les options courantes se règlent aussi en jeu dans le <a href="#panel">panel admin</a>&nbsp;; les durées s'appliquent dès la partie suivante.</p>
           <pre data-copier><code><span class="c"># Durée du créneau de chaque rôle, en secondes</span>
 <span class="k">timers:</span>
   CUPIDON: <span class="v">40</span>
@@ -361,6 +397,15 @@
   debat-secondes: <span class="v">120</span>
   election-capitaine-secondes: <span class="v">45</span>
   vote-village-secondes: <span class="v">45</span>
+  depouillement-secondes-par-bulletin: <span class="v">1.5</span> <span class="c"># de 0.5 à 5</span>
+
+<span class="c"># Volume de tous les sons du plugin, de 0 à 100</span>
+<span class="k">sons:</span>
+  volume: <span class="v">80</span>
+
+<span class="c"># Caméra et spectateurs pendant les grandes scènes</span>
+<span class="k">cinematiques:</span>
+  actives: <span class="v">true</span>
 
 <span class="c"># Skins par rôle (voir chapitre Skins)</span>
 <span class="k">skins:</span>
@@ -404,9 +449,10 @@
         </section>
 
         <section id="pack">
-          <h2><span class="rom">XI.</span> Resource pack &amp; sons</h2>
+          <h2><span class="rom">XII.</span> Resource pack &amp; sons</h2>
           <p>Le pack contient les 15 cartes (objets <code>PAPER</code> avec un <code>CustomModelData</code> de 101 à 117), les objets 3D et les icônes de menus (à partir de 200), les paupières, la lune de sang et tous les sons <code>loupgarou:…</code>. Le plugin l'envoie à chaque connexion avec le bon SHA-1&nbsp;; après une mise à jour du zip, un simple <code>/lg pack</code> suffit.</p>
           <p>Un joueur <strong>sans le pack</strong> peut jouer quand même&nbsp;: il garde des objets Minecraft classiques et les anciens effets, mais ne voit pas les objets 3D.</p>
+          <p>Trop fort, pas assez&nbsp;? Le volume général se règle dans le panel admin. Chaque joueur peut aussi baisser les sons du plugin seul, avec le curseur <strong>Blocs musicaux</strong> de ses options Minecraft.</p>
           <h3>Mettre vos propres sons</h3>
           <p>Déposez un fichier <strong>.ogg mono 44,1&nbsp;kHz</strong> au bon chemin dans <code>assets/loupgarou/sounds/</code>, puis relancez <code>package.ps1</code>. Plusieurs variantes jouées au hasard&nbsp;: <code>ambiance.ogg</code>, <code>ambiance_2.ogg</code>…</p>
           <div class="tableau-wrap">
@@ -424,7 +470,6 @@
                 <tr><td><code>mort/revelation.ogg</code></td><td>Révélation du rôle d'un mort</td></tr>
                 <tr><td><code>mort/aucune.ogg</code></td><td>Personne n'est mort cette nuit</td></tr>
                 <tr><td><code>vote/debut.ogg</code></td><td>Ouverture d'un vote</td></tr>
-                <tr><td><code>vote/accusation.ogg</code></td><td>Quelqu'un vote contre quelqu'un</td></tr>
                 <tr><td><code>vote/verdict.ogg</code></td><td>Condamnation</td></tr>
                 <tr><td><code>vote/capitaine.ogg</code></td><td>Capitaine élu</td></tr>
                 <tr><td><code>minuteur/tic.ogg</code></td><td>5 dernières secondes d'un vote</td></tr>
@@ -441,7 +486,7 @@
         </section>
 
         <section id="skins">
-          <h2><span class="rom">XII.</span> Skins par rôle</h2>
+          <h2><span class="rom">XIII.</span> Skins par rôle</h2>
           <p>Pendant son créneau nocturne — et seulement à ce moment-là — un joueur prend le skin de son rôle. Déposez un skin Minecraft 64×64 par rôle dans <code>plugins/LoupGarouRPS/skins/</code> (<code>loup_garou.png</code>, <code>voyante.png</code>, <code>juge.png</code>…), puis tapez <code>/lg skins</code>.</p>
           <p>Exception&nbsp;: au tour des loups, <strong>toute la meute</strong> porte le skin <code>loup_garou.png</code> — Loup Blanc, Infect Père et infectés compris — pour que personne ne se trahisse. Le Loup Blanc ne prend son propre skin qu'à son créneau, seul.</p>
           <p>Minecraft n'affiche que les skins signés par Mojang&nbsp;: chaque PNG est envoyé <strong>une seule fois</strong> à MineSkin, qui renvoie la version signée, mise en cache dans <code>skins/signatures.yml</code>. Aucun port à ouvrir. Une clé API gratuite (account.mineskin.org) accélère la génération.</p>
@@ -449,9 +494,11 @@
         </section>
 
         <section id="faq">
-          <h2><span class="rom">XIII.</span> FAQ</h2>
+          <h2><span class="rom">XIV.</span> FAQ</h2>
           <details class="faq"><summary>Les joueurs voient la carte d'un autre rôle (ex. à la place du Juge).</summary><div><p>Leur client a gardé un ancien pack en cache. Videz <code>resource-pack=</code> et <code>resource-pack-sha1=</code> dans <code>server.properties</code> et laissez le plugin envoyer le pack, puis faites <code>/lg pack</code>.</p></div></details>
           <details class="faq"><summary>Je ne vois ni les objets 3D, ni les icônes, ni les paupières.</summary><div><p>Le plugin ne les montre qu'aux joueurs qui ont chargé <strong>son</strong> resource pack. Vérifiez que vous l'avez accepté, que <code>resource-pack=</code> et <code>resource-pack-sha1=</code> sont vides dans <code>server.properties</code>, et que l'adresse et le port de <code>serveur-http</code> sont joignables par les joueurs. La console affiche «&nbsp;Resource pack prêt&nbsp;» au démarrage quand tout est bon.</p></div></details>
+          <details class="faq"><summary>La caméra d'une cinématique est mal placée.</summary><div><p>Elle se place toute seule en évitant les murs, mais un village très dense peut la gêner. Choisissez votre vue d'ensemble avec <code>/lg map setcamera &lt;map&gt;</code> et le côté du bûcher avec <code>/lg map setkillpov &lt;map&gt;</code>, ou depuis la page de la map dans le panel admin.</p></div></details>
+          <details class="faq"><summary>Pourquoi ne voit-on pas qui a voté ?</summary><div><p>C'est voulu&nbsp;: aucune information ne sort avant la fin du vote, pour que personne ne suive la foule. Le dépouillement dit ensuite qui a voté pour qui.</p></div></details>
           <details class="faq"><summary>Peut-on couper le grand final ?</summary><div><p>Oui&nbsp;: <code>fin.grand-final: false</code> dans <code>config.yml</code>. Le retour au lobby se fait alors cinq secondes après la victoire. C'est aussi le cas si la map n'a pas de feu de camp, ou après un <code>/lg stop</code>.</p></div></details>
           <details class="faq"><summary>« Le monde … n'est pas chargé » au lancement.</summary><div><p>Le monde de la map doit être chargé avant <code>/lg start</code>. Avec Multiverse&nbsp;: <code>/mv load &lt;monde&gt;</code>.</p></div></details>
           <details class="faq"><summary>Je ne peux pas créer le salon : pas assez de maisons.</summary><div><p>La map doit compter au moins autant de maisons que le maximum de joueurs du salon. Ajoutez-en avec <code>/lg map addhouse &lt;map&gt;</code>, ou baissez le maximum.</p></div></details>
