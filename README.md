@@ -17,6 +17,9 @@ le dossier `site/` tel quel sur n'importe quel hébergeur statique
 2. `downloads/` : remplacer le `.jar` et `resourcepack.zip` à chaque version,
    puis mettre à jour la taille et le SHA-1 affichés dans `telecharger.html`
    (`sha1sum downloads/*`).
+3. Si un objet 3D du pack change : relancer `apercus.py`
+   (dans `resourcepack/_sources/modeles/`), qui redessine `assets/objets/`
+   à partir des vrais modèles.
 
 ## Identité visuelle
 - Logo : `assets/logo.svg` (sceau complet) et `assets/logo-mark.svg` (emblème / favicon).

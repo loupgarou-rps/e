@@ -355,6 +355,8 @@ code, kbd, pre { font-family: var(--f-code); font-size: .88em; }
 .section--nuit a { color: var(--lanterne); }
 .section--jaune { background: var(--lanterne); color: var(--encre-nuit); --texte-doux: #3B2E86; --trait: var(--encre-nuit); }
 .section--jaune a { color: var(--encre-nuit); }
+.section--jaune .tableau-wrap { color: var(--texte); --trait: var(--texte); } /* fond papier : texte clair la nuit */
+.section--jaune .tableau-wrap a { color: var(--lien); }
 
 .titre-section { display: grid; gap: .6rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); max-width: 60ch; }
 .titre-section h2 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); margin: 0; }
@@ -398,6 +400,7 @@ code, kbd, pre { font-family: var(--f-code); font-size: .88em; }
 .affichette .num { font-family: var(--f-affiche); font-size: 2.6rem; line-height: 1; opacity: .9; display: block; margin-bottom: .4rem; }
 .affichette h3 { font-size: 1.45rem; margin-bottom: .4rem; }
 .affichette p { margin: 0; font-size: .98rem; }
+.affichette code { background: var(--lune); color: var(--encre-nuit); border-color: var(--encre-nuit); }
 
 /* ---------- Chronologie de la nuit ---------- */
 .onglets { display: inline-flex; gap: .3rem; background: rgba(255,255,255,.08); border: 2px solid var(--lune); border-radius: 999px; padding: .3rem; margin-bottom: 2.5rem; max-width: 100%; }
@@ -409,6 +412,7 @@ code, kbd, pre { font-family: var(--f-code); font-size: .88em; }
 @media (max-width: 420px) { .onglets button { font-size: .8rem; padding: .5rem .75rem; } }
 .onglets button[aria-selected="true"] { background: var(--lanterne); color: var(--encre-nuit); }
 .chrono { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.4rem 1rem; counter-reset: etape; }
+.chrono[hidden] { display: none; }
 .chrono li {
   counter-increment: etape;
   position: relative; text-align: center;
@@ -454,6 +458,32 @@ code, kbd, pre { font-family: var(--f-code); font-size: .88em; }
 .carte-role:hover img { transform: rotate(0) translateY(-8px) scale(1.05); }
 .carte-role figcaption { font-family: var(--f-affiche); margin-top: .8rem; font-size: 1rem; line-height: 1.1; }
 .carte-role figcaption .pastille { margin-top: .35rem; }
+
+/* ---------- Vitrine des objets 3D (images : resourcepack/_sources/modeles/apercus.py) ---------- */
+.vitrine { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1.8rem 1.4rem; }
+.vitrine figure { margin: 0; text-align: center; }
+.vitrine img { /* chaque objet devant la pleine lune, lisible de jour comme de nuit */
+  display: block; width: 100%; aspect-ratio: 1; object-fit: contain; padding: 15%;
+  background: radial-gradient(circle at 50% 50%, var(--lune) 0 62%, var(--encre-nuit) 62.6%);
+  border: 3px solid var(--encre-nuit); border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--ombre);
+  transition: transform .3s cubic-bezier(.3,1.6,.5,1);
+}
+.vitrine figure:hover img { transform: translateY(-6px) rotate(-2deg); }
+.vitrine b { font-family: var(--f-affiche); font-weight: 400; display: block; margin-top: .9rem; line-height: 1.1; }
+.vitrine small { color: var(--texte-doux); font-size: .9rem; }
+
+/* ---------- Objets du lobby (wiki) ---------- */
+.outils { display: grid; gap: 1rem; margin: 1rem 0 1.4rem; }
+.outils > div { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: center; }
+.outils img { width: 64px; height: 64px; image-rendering: pixelated; }
+.outils p { margin: 0; }
+.encadre .outils { margin: .6rem 0 0; }
+@media (max-width: 560px) {
+  .vitrine { grid-template-columns: 1fr 1fr; gap: 1.4rem 1.1rem; }
+  .outils > div { grid-template-columns: 48px 1fr; align-items: start; }
+  .outils img { width: 48px; height: 48px; }
+}
 
 /* ---------- Appel final ---------- */
 .appel { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }

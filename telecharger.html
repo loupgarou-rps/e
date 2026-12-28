@@ -53,9 +53,9 @@
             <div class="billet__corps">
               <span class="pastille jaune">Obligatoire</span>
               <h3>Le plugin</h3>
-              <p>À déposer dans le dossier <code>plugins/</code> de votre serveur Paper.</p>
-              <div class="billet__meta"><span>LoupGarouRPS-0.1.0-SNAPSHOT.jar</span><span>212 Ko</span></div>
-              <p class="billet__sha">SHA-1 · 87e9e31fb71d6c6a679d74bb392b7a695947bcf0</p>
+              <p>À déposer dans le dossier <code>plugins/</code> de votre serveur Paper ou Spigot.</p>
+              <div class="billet__meta"><span>LoupGarouRPS-0.1.0-SNAPSHOT.jar</span><span>307 Ko</span></div>
+              <p class="billet__sha">SHA-1 · 02bd48c337340fd3bc3de262083406db36b4cb8b</p>
             </div>
             <div class="billet__talon">
               <a href="downloads/LoupGarouRPS-0.1.0-SNAPSHOT.jar" download>
@@ -68,9 +68,9 @@
             <div class="billet__corps">
               <span class="pastille">Fortement conseillé</span>
               <h3>Le resource pack</h3>
-              <p>Les 15 cartes illustrées et toute l'ambiance sonore. Le plugin l'envoie lui-même aux joueurs.</p>
-              <div class="billet__meta"><span>resourcepack.zip</span><span>14,1 Mo</span></div>
-              <p class="billet__sha">SHA-1 · b02700ce4b7ecfe87003fcaaf6a79a9ebbad72b1</p>
+              <p>Les 15 cartes illustrées, les objets 3D, les menus et toute l'ambiance sonore. Le plugin l'envoie lui-même aux joueurs.</p>
+              <div class="billet__meta"><span>resourcepack.zip</span><span>7,0 Mo</span></div>
+              <p class="billet__sha">SHA-1 · bab70e3c91728a6f6bee63df171acb6f7d3ba60e</p>
             </div>
             <div class="billet__talon">
               <a href="downloads/resourcepack.zip" download>
@@ -95,9 +95,10 @@
           <table>
             <thead><tr><th>Élément</th><th>Version</th><th>Pourquoi</th></tr></thead>
             <tbody>
-              <tr><td><strong>Serveur Paper</strong></td><td>1.19.2 ou plus récent</td><td>Le plugin utilise l'API Paper (<code>api-version: 1.19</code>).</td></tr>
+              <tr><td><strong>Serveur Paper</strong></td><td>1.19.2 ou plus récent</td><td>Conseillé. <strong>Spigot 1.19.2</strong> fonctionne aussi&nbsp;; seule différence, on n'y voit pas son propre skin de rôle en <kbd>F5</kbd>.</td></tr>
               <tr><td><strong>Java</strong></td><td>17 ou plus</td><td>Compilé en Java 17.</td></tr>
               <tr><td><strong>ProtocolLib</strong></td><td>5.3.0 conseillé</td><td>Dépendance optionnelle&nbsp;: cache l'objet tenu en main aux autres joueurs, pour que personne ne devine votre rôle.</td></tr>
+              <tr><td><strong>Simple Voice Chat</strong> <em>(facultatif)</em></td><td>2.x</td><td>Chat vocal de proximité, géré par le plugin&nbsp;: micros coupés la nuit sauf pour la meute, qui s'entend à toute distance&nbsp;; morts entendus des seuls morts. Plugin sur le serveur <em>et</em> mod chez chaque joueur.</td></tr>
               <tr><td><strong>Une map</strong></td><td>—</td><td>Un village avec au moins autant de maisons (avec porte) que de joueurs maximum, et un feu de camp.</td></tr>
               <tr><td><strong>Multiverse</strong> <em>(facultatif)</em></td><td>—</td><td>Pratique pour charger le monde de la map (<code>/mv load</code>).</td></tr>
             </tbody>
@@ -117,7 +118,7 @@
           <li>
             <div>
               <h3>Déposer le plugin</h3>
-              <p>Copiez <code>LoupGarouRPS-0.1.0-SNAPSHOT.jar</code> (et ProtocolLib si vous l'utilisez) dans <code>plugins/</code>, puis démarrez le serveur une fois pour générer <code>plugins/LoupGarouRPS/config.yml</code>.</p>
+              <p>Copiez <code>LoupGarouRPS-0.1.0-SNAPSHOT.jar</code> (et ProtocolLib / Simple Voice Chat si vous les utilisez) dans <code>plugins/</code>, puis démarrez le serveur une fois pour générer <code>plugins/LoupGarouRPS/config.yml</code>.</p>
             </div>
           </li>
           <li>
@@ -125,7 +126,7 @@
               <h3>Brancher le resource pack</h3>
               <p>Deux options&nbsp;:</p>
               <p><strong>A — hébergement externe.</strong> Mettez <code>resourcepack.zip</code> en ligne avec un lien <em>direct</em> (GitHub Release, mc-packs.net…) et collez-le dans <code>resource-pack.url</code>.</p>
-              <p><strong>B — le plugin l'héberge.</strong> Copiez le zip dans <code>plugins/LoupGarouRPS/</code>, laissez <code>url</code> vide et renseignez <code>serveur-http.adresse-publique</code> (et ouvrez le port <code>25597</code>).</p>
+              <p><strong>B — le plugin l'héberge.</strong> Copiez le zip dans <code>plugins/LoupGarouRPS/</code>, laissez <code>url</code> vide et renseignez <code>serveur-http.adresse-publique</code> (et ouvrez le port <code>25597</code>, forcément différent de celui du jeu).</p>
             </div>
           </li>
           <li>
@@ -157,6 +158,31 @@
         <div class="titre-section">
           <span class="chapitre">Journal des versions</span>
           <h2>La gazette</h2>
+        </div>
+        <div class="encadre">
+          <strong>0.1.0 — mise à jour de décembre 2026</strong>
+          <ul>
+            <li><strong>Distribution des cartes</strong>&nbsp;: chacun reçoit sa carte face cachée, puis elle se retourne devant lui seul.</li>
+            <li><strong>Objets 3D</strong>&nbsp;: boule de cristal, fioles, arc de Cupidon, marteau du Juge, arbalète, griffures sur la porte, bûcher, chapeau du Capitaine, corbeau perché.</li>
+            <li><strong>Nuits plus courtes</strong>&nbsp;: un tour se termine peu après l'action. Paupières qui s'ouvrent à l'appel du rôle, lune de sang pendant la chasse.</li>
+            <li><strong>Vote</strong>&nbsp;: marqueur 3D au-dessus des accusés, puis dépouillement bulletin par bulletin.</li>
+            <li><strong>Succession</strong>&nbsp;: le Capitaine qui meurt désigne son successeur.</li>
+            <li><strong>Carnet d'enquête</strong> pour les vivants, <strong>paris des fantômes</strong> pour les morts (<code>/lg pari</code>).</li>
+            <li><strong>Grand final</strong> au feu de camp&nbsp;: toutes les cartes se retournent, bilan et récompenses.</li>
+            <li><strong>Simple Voice Chat</strong>&nbsp;: la meute s'entend d'un bout à l'autre du village, les morts aussi entre eux.</li>
+            <li>Correctifs&nbsp;: skins de rôle avec SkinsRestorer ou un compte sans skin, sons personnalisés jamais joués, meute qui ne se réveillait plus après la mort du dernier Loup-Garou simple, tir du Chasseur Capitaine.</li>
+          </ul>
+        </div>
+        <div class="encadre">
+          <strong>0.1.0 — mise à jour d'octobre 2026</strong>
+          <ul>
+            <li>Nouveau rôle&nbsp;: le <strong>Singe Savant</strong> (édition 25 ans) — autant de cartes qu'il veut chaque nuit, mais il meurt s'il tombe sur un loup.</li>
+            <li>Compatibilité <strong>Simple Voice Chat</strong>&nbsp;: tout le monde est muet la nuit, sauf les rôles réveillés ensemble (la meute)&nbsp;; les morts ne parlent qu'aux morts.</li>
+            <li><strong>Loup Blanc infiltré</strong>&nbsp;: au tour des loups, il a le skin et le titre d'un simple Loup-Garou.</li>
+            <li>Correctif&nbsp;: la liste <kbd>Tab</kbd> n'affiche plus les loups en rouge aux autres joueurs pendant leur tour.</li>
+            <li>La <strong>Petite Fille</strong> est retirée du jeu (remplacée par le Singe Savant dans la distribution par défaut).</li>
+            <li>Resource pack allégé (6,3 Mo)&nbsp;: il ne contient plus que le pack lui-même.</li>
+          </ul>
         </div>
         <div class="encadre">
           <strong>0.1.0 — première pré-version publique</strong>
